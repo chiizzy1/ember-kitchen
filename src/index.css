@@ -1,0 +1,288 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Work+Sans:wght@300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #c45f40;
+  --color-background-light: #faf7f2;
+  --color-linen: #ede8e0;
+  --color-espresso: #2c1810;
+  --color-gold: #b5a48b;
+
+  --font-display: "Work Sans", sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+}
+
+.serif-heading {
+  font-family: "Cormorant Garamond", serif;
+}
+
+.body-text {
+  font-family: "Work Sans", sans-serif;
+}
+
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, #b5a48b, transparent);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Booking form fields */
+.booking-field {
+  appearance: none;
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border-radius: 0.5rem;
+  padding: 0.875rem 1rem;
+  font-family: "Work Sans", sans-serif;
+  font-size: 0.875rem;
+  width: 100%;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+
+.booking-field:focus {
+  outline: none;
+  border-color: #c45f40;
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.booking-field option {
+  background: #2c1810;
+  color: #fff;
+}
+
+.booking-field::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+}
+
+/* Confirmation toast */
+@keyframes toast-enter {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.toast-enter {
+  animation: toast-enter 0.4s ease-out forwards;
+}
+
+/* ─── Motion Design System (Jakub Krehel's production polish) ─── */
+
+/* Scroll-reveal: base hidden state */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  filter: blur(4px);
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.6s ease-out,
+    filter 0.6s ease-out;
+  will-change: opacity, transform, filter;
+}
+
+/* Scroll-reveal: visible state (added by IntersectionObserver) */
+.revealed .reveal {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* Stagger delays for child elements */
+.revealed .stagger-1 {
+  transition-delay: 0.1s;
+}
+.revealed .stagger-2 {
+  transition-delay: 0.2s;
+}
+.revealed .stagger-3 {
+  transition-delay: 0.3s;
+}
+.revealed .stagger-4 {
+  transition-delay: 0.4s;
+}
+.revealed .stagger-5 {
+  transition-delay: 0.5s;
+}
+.revealed .stagger-6 {
+  transition-delay: 0.6s;
+}
+.revealed .stagger-7 {
+  transition-delay: 0.7s;
+}
+
+/* Hero: animate on page load (not scroll) */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.hero-anim {
+  animation: hero-enter 0.7s ease-out both;
+}
+
+.hero-anim-1 {
+  animation-delay: 0.2s;
+}
+.hero-anim-2 {
+  animation-delay: 0.4s;
+}
+.hero-anim-3 {
+  animation-delay: 0.6s;
+}
+.hero-anim-4 {
+  animation-delay: 0.8s;
+}
+
+/* Button tactile feedback */
+button:active,
+a[href="#reservation"]:active {
+  transform: scale(0.97);
+}
+
+/* ─── Chat Widget Animations ─── */
+
+/* Bubble entrance */
+@keyframes chat-bubble-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.chat-bubble-enter {
+  animation: chat-bubble-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Panel slide-up */
+@keyframes chat-panel-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.chat-panel-enter {
+  animation: chat-panel-up 0.35s ease-out both;
+}
+
+/* Message fade-in */
+@keyframes chat-msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chat-msg-enter {
+  animation: chat-msg-in 0.3s ease-out both;
+}
+
+/* Typing dots */
+@keyframes typing-bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-4px);
+  }
+}
+
+.typing-dot {
+  animation: typing-bounce 0.8s ease-in-out infinite;
+}
+
+/* Chat scrollbar */
+.chat-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.chat-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(44, 24, 16, 0.15);
+  border-radius: 2px;
+}
+
+/* ─── Accessibility: respect user motion preference ─── */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+
+  .hero-anim {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  .toast-enter {
+    animation: none;
+    opacity: 1;
+  }
+
+  .chat-bubble-enter,
+  .chat-panel-enter,
+  .chat-msg-enter {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  .typing-dot {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
